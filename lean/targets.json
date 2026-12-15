@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "65808368f7c6eb31cde0d98416396d188ee7198f220826fb806821d83a87217d",
-      "source": {
-        "revision": "34598c067ac744f72b5295f5f6c41385a4adb2bd",
-        "path": "README.md",
-        "sha256": "b49410d36f0e99bb0cfb7319e201bdecf072539180422a741e7db34c4e83a99d",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Er74b, Section III, printed page 202, equation (5) and the conjecture after equation (6).",
-        "prior_credit": "Paul Erdős stated the squarefree counting conjecture and proved lower bounds with fixed powers of the logarithm. Shisheng Li and Zhong Zhuang give a conditional proof that produces squarefree coprime pairs. The fixed Lean prime supply and bridge discharge their hypothesis, yielding the stated lower bound for the squarefree count."
-      },
       "reading": {
         "en": {
           "statement": "For real $x\\ge 1$, let $R(x)$ count pairs of positive integers $(a,b)$ with $1\\le a<b<x$ and $\\sigma(a)=\\sigma(b)$, where both $a$ and $b$ are squarefree.\n\nIs it true that for every real $\\varepsilon>0$ there is a real $x_0\\ge 1$ such that $R(x)>x^{2-\\varepsilon}$ for every real $x>x_0$?",
@@ -35,7 +23,43 @@
           "title": "埃尔德什关于平方自由等约数和对的近二次下界猜想",
           "value": "这个目标刻画两个整数均为平方自由数时，约数和相同的整数对计数所需达到的增长率。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "a=b 与 b=x 都排除，1 可作为平方自由整数。取 x≥1 并使用 δ=min(ε,1) 处理包括 ε≥2 在内的情形，保证对底数用到的指数为正。",
+        "correspondence": {
+          "conclusion": "对所有超过相应阈值的 x，计数严格大于实数幂 x^(2−ε)。Lean 把自然数计数转成实数再比较。",
+          "correspondence": "对实数 x≥1 和整数 b，b<x 等价于 b<⌈x⌉，所以 R(x)=R(⌈x⌉)。由自然数版取 δ=min(ε,1)，在 x>max(1,x₀) 时依次有 R(⌈x⌉)>⌈x⌉^(2−δ)≥x^(2−δ)≥x^(2−ε)。反向将实数阈值上取整并限制到自然数。",
+          "definitions": "Finset.Ico 1 x 表示从 1 起且严格小于 x 的自然数。取笛卡尔积后按 a<b、两项分别平方自由以及 ArithmeticFunction.sigma 1 相等计数。sigma 1 求正约数的和。",
+          "hypotheses": "ε 为任意正实数，阈值可依赖 ε。取实数阈值至少为 1 只限制渐近范围。计入 R 的整数对只须满足式 (5) 的条件。",
+          "reviewer": "site-review--mFpudFD0ucfcn42iL2jjKSY-iTHGmZhAeA6bK2LUgk",
+          "scope": "本命题对应 R 的近二次猜想。Li–Zhuang 定理 1.3 的书面平方自由附加结论和固定 Lean 供给、桥接一起覆盖该命题。固定 Lean 的主定理覆盖 h。题面准入由题仓 CI 验收。",
+          "source_statement": "Er74b 第三节印刷第 202 页式 (5) 定义 R，式 (6) 后对每个正 ε 和一切充分大的 x 猜测 R(x)>x^(2−ε)。同句也猜测互素计数 h 的下界。"
+        },
+        "dependencies": "冻结命题依赖 Mathlib 的有限集、平方自由谓词、约数和与实数幂。书面解答依赖 Li–Zhuang 定理 1.3 和第 3 节，并由 Erdos824.weak_of_supply Erdos824.Final.supply 提供定义 1.2 的假设。",
+        "domains": "a、b 为正整数，Lean 由 Finset.Ico 1 x 排除 0。R 的冻结原稿用实数 x，Lean 用自然数 x。ε 和比较两边所用的幂次为实数。",
+        "evidence": {
+          "audit_sha256": "0a2042bc17de67392973187bedd6d09e37682ea8554809372ae2e69f1f37d059",
+          "owner_pull_request": 1,
+          "proposal_sha256": "107ec843fc52236411572b9fa6e98856f1c5417f73f1f2f607be36407e73c1c9"
+        },
+        "nonvacuity": "(14,15) 两项平方自由且约数和均为 24。x=15 时排除此对，x>15 时计入。每个有限阈值以上都有自然数和实数。",
+        "preparer": "site-publication-34598c067ac744f72b5295f5f6c41385a4adb2bd",
+        "reviewer": "site-review--mFpudFD0ucfcn42iL2jjKSY-iTHGmZhAeA6bK2LUgk",
+        "source_sha256": "b49410d36f0e99bb0cfb7319e201bdecf072539180422a741e7db34c4e83a99d",
+        "target_digest": "65808368f7c6eb31cde0d98416396d188ee7198f220826fb806821d83a87217d"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Er74b, Section III, printed page 202, equation (5) and the conjecture after equation (6).",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős stated the squarefree counting conjecture and proved lower bounds with fixed powers of the logarithm. Shisheng Li and Zhong Zhuang give a conditional proof that produces squarefree coprime pairs. The fixed Lean prime supply and bridge discharge their hypothesis, yielding the stated lower bound for the squarefree count.",
+        "revision": "34598c067ac744f72b5295f5f6c41385a4adb2bd",
+        "sha256": "b49410d36f0e99bb0cfb7319e201bdecf072539180422a741e7db34c4e83a99d"
+      },
+      "state": "ready",
+      "target_digest": "65808368f7c6eb31cde0d98416396d188ee7198f220826fb806821d83a87217d"
     }
   }
 }
