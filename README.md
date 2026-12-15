@@ -14,6 +14,34 @@ Paul Erdős, Remarks on some problems in number theory (1974), Section III, prin
 
 For each positive integer $n$, write $\sigma(n)=\sum_{d\mid n}d$ for the sum of its positive divisors. A positive integer is squarefree if no square of a prime divides it.
 
+## Source attribution
+
+Authors: Paul Erdős
+
+Location: Er74b, Section III, printed page 202, equation (5) and the conjecture after equation (6).
+
+Erdős posed the nearly quadratic bound in the original paper and outlined a lower bound with every fixed logarithmic power. The fixed Formal Conjectures entry records the squarefree variant as open.
+
+Previous manuscript commit: `44fc33bacf2801420473c0849d7a744d4c518171`
+
+## 中文题名
+
+埃尔德什关于平方自由等约数和对的近二次下界猜想
+
+## 中文题面
+
+对实数 $x\ge 1$，令 $R(x)$ 表示满足 $1\le a<b<x$ 和 $\sigma(a)=\sigma(b)$ 的正整数对 $(a,b)$ 的个数，其中 $a$ 与 $b$ 都是平方自由数。
+
+是否对每个实数 $\varepsilon>0$，都存在实数 $x_0\ge 1$，使得每个实数 $x>x_0$ 都满足 $R(x)>x^{2-\varepsilon}$？
+
+## 中文假设
+
+对每个正整数 $n$，记 $\sigma(n)=\sum_{d\mid n}d$ 为它的所有正约数之和。 平方自由数是指不被任何素数的平方整除的正整数。
+
+## 中文来源说明
+
+保罗·埃尔德什，《数论中若干问题的札记》（1974），第三节，印刷第 202 页。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
