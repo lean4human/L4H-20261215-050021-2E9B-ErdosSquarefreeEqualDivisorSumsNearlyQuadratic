@@ -20,9 +20,9 @@ Authors: Paul Erdős
 
 Location: Er74b, Section III, printed page 202, equation (5) and the conjecture after equation (6).
 
-Erdős posed the nearly quadratic bound in the original paper and outlined a lower bound with every fixed logarithmic power. The fixed Formal Conjectures entry records the squarefree variant as open.
+Paul Erdős stated the squarefree counting conjecture and proved lower bounds with fixed powers of the logarithm. Shisheng Li and Zhong Zhuang give a conditional proof that produces squarefree coprime pairs. The fixed Lean prime supply and bridge discharge their hypothesis, yielding the stated lower bound for the squarefree count.
 
-Previous manuscript commit: `44fc33bacf2801420473c0849d7a744d4c518171`
+Previous manuscript commit: `ca6564f5f577008c23e19be3da7c6258144d719c`
 
 ## 中文题名
 
