@@ -1,3 +1,21 @@
+# Erdős’s nearly quadratic lower bound for squarefree pairs with equal divisor sums
+
+## Original statement
+
+For real $x\ge 1$, let $R(x)$ count pairs of positive integers $(a,b)$ with $1\le a<b<x$ and $\sigma(a)=\sigma(b)$, where both $a$ and $b$ are squarefree.
+
+Is it true that for every real $\varepsilon>0$ there is a real $x_0\ge 1$ such that $R(x)>x^{2-\varepsilon}$ for every real $x>x_0$?
+
+## Source or original work
+
+Paul Erdős, Remarks on some problems in number theory (1974), Section III, printed page 202.
+
+## Definitions and assumptions
+
+For each positive integer $n$, write $\sigma(n)=\sum_{d\mid n}d$ for the sum of its positive divisors. A positive integer is squarefree if no square of a prime divides it.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
