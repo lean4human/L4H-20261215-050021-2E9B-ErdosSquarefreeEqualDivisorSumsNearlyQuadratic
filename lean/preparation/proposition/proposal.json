@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For real $x\\ge 1$, let $R(x)$ count pairs of positive integers $(a,b)$ with $1\\le a<b<x$ and $\\sigma(a)=\\sigma(b)$, where both $a$ and $b$ are squarefree.",
+      "id": "squarefree-pair-count",
+      "lean_fragment": "let R : ℕ → ℕ := fun x =>\n  ((Finset.product (Finset.Ico 1 x) (Finset.Ico 1 x)).filter\n    (fun p => p.1 < p.2 ∧ Squarefree p.1 ∧ Squarefree p.2 ∧\n      ArithmeticFunction.sigma 1 p.1 = ArithmeticFunction.sigma 1 p.2)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, write $\\sigma(n)=\\sum_{d\\mid n}d$ for the sum of its positive divisors. A positive integer is squarefree if no square of a prime divides it.",
+      "id": "divisor-sum-and-squarefreeness",
+      "lean_fragment": "    (fun p => p.1 < p.2 ∧ Squarefree p.1 ∧ Squarefree p.2 ∧\n      ArithmeticFunction.sigma 1 p.1 = ArithmeticFunction.sigma 1 p.2)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every real $\\varepsilon>0$ there is a real $x_0\\ge 1$ such that $R(x)>x^{2-\\varepsilon}$ for every real $x>x_0$?",
+      "id": "eventual-strict-lower-bound",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →\n  ∃ x₀ : ℕ, ∀ x : ℕ, x₀ < x → (x : ℝ) ^ ((2 : ℝ) - ε) < (R x : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-34598c067ac744f72b5295f5f6c41385a4adb2bd",
+  "reading": {
+    "en": {
+      "contribution": "Li and Zhuang’s written squarefree conclusion, combined with the formalized prime supply and bridge, yields the bound for Erdős’s count. The pinned Lean main theorem establishes the coprime count. A standalone Lean proof of the squarefree target remains unverified in the cited materials.",
+      "credit": "Paul Erdős posed the conjecture in 1974 and sketched the fixed logarithmic-power bounds. Shisheng Li and Zhong Zhuang proved the conditional squarefree bound, following Pollack and Pomerance’s argument. Yao Xu’s pinned Lean development formalizes the smooth-successor supply and the bridge to the paper’s hypothesis.",
+      "motivation": "The conjecture asks how close the count of equal-divisor-sum pairs can come to quadratic growth when both entries are squarefree.",
+      "statement": "For real $x\\ge 1$, let $R(x)$ count pairs of positive integers $(a,b)$ with $1\\le a<b<x$ and $\\sigma(a)=\\sigma(b)$, where both $a$ and $b$ are squarefree.\n\nIs it true that for every real $\\varepsilon>0$ there is a real $x_0\\ge 1$ such that $R(x)>x^{2-\\varepsilon}$ for every real $x>x_0$?",
+      "title": "Erdős’s nearly quadratic lower bound for squarefree pairs with equal divisor sums"
+    },
+    "zh": {
+      "contribution": "将李、庄的平方自由书面结论与 Lean 的供给及桥接合用，可推出埃尔德什计数的下界。固定 Lean 主定理证明的是互素计数。所引材料尚未提供平方自由冻结目标的独立 Lean 证明。",
+      "credit": "保罗·埃尔德什于 1974 年提出猜想，并略证固定对数幂下界。Shisheng Li 与 Zhong Zhuang 沿用 Pollack 和 Pomerance 的方法，证明了带平方自由条件的书面结论。Yao Xu 的固定 Lean 开发形式化了光滑后继素数的供给和通往书面假设的桥接。",
+      "motivation": "这个猜想问，在两个整数均平方自由的条件下，约数和相同的整数对计数能否达到近二次增长。",
+      "statement": "对实数 $x\\ge 1$，令 $R(x)$ 表示满足 $1\\le a<b<x$ 和 $\\sigma(a)=\\sigma(b)$ 的正整数对 $(a,b)$ 的个数，其中 $a$ 与 $b$ 都是平方自由数。\n\n是否对每个实数 $\\varepsilon>0$，都存在实数 $x_0\\ge 1$，使得每个实数 $x>x_0$ 都满足 $R(x)>x^{2-\\varepsilon}$？",
+      "title": "埃尔德什关于平方自由等约数和对的近二次下界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-050021-2E9B-ErdosSquarefreeEqualDivisorSumsNearlyQuadratic",
+  "review_scope": {
+    "boundary_cases": "a=b 与 b=x 都排除，1 可作为平方自由整数。取 x≥1 并使用 δ=min(ε,1) 处理包括 ε≥2 在内的情形，保证对底数用到的指数为正。",
+    "correspondence": {
+      "conclusion": "对所有超过相应阈值的 x，计数严格大于实数幂 x^(2−ε)。Lean 把自然数计数转成实数再比较。",
+      "correspondence": "对实数 x≥1 和整数 b，b<x 等价于 b<⌈x⌉，所以 R(x)=R(⌈x⌉)。由自然数版取 δ=min(ε,1)，在 x>max(1,x₀) 时依次有 R(⌈x⌉)>⌈x⌉^(2−δ)≥x^(2−δ)≥x^(2−ε)。反向将实数阈值上取整并限制到自然数。",
+      "definitions": "Finset.Ico 1 x 表示从 1 起且严格小于 x 的自然数。取笛卡尔积后按 a<b、两项分别平方自由以及 ArithmeticFunction.sigma 1 相等计数。sigma 1 求正约数的和。",
+      "hypotheses": "ε 为任意正实数，阈值可依赖 ε。取实数阈值至少为 1 只限制渐近范围。计入 R 的整数对只须满足式 (5) 的条件。",
+      "reviewer": "site-review--mFpudFD0ucfcn42iL2jjKSY-iTHGmZhAeA6bK2LUgk",
+      "scope": "本命题对应 R 的近二次猜想。Li–Zhuang 定理 1.3 的书面平方自由附加结论和固定 Lean 供给、桥接一起覆盖该命题。固定 Lean 的主定理覆盖 h。题面准入由题仓 CI 验收。",
+      "source_statement": "Er74b 第三节印刷第 202 页式 (5) 定义 R，式 (6) 后对每个正 ε 和一切充分大的 x 猜测 R(x)>x^(2−ε)。同句也猜测互素计数 h 的下界。"
+    },
+    "dependencies": "冻结命题依赖 Mathlib 的有限集、平方自由谓词、约数和与实数幂。书面解答依赖 Li–Zhuang 定理 1.3 和第 3 节，并由 Erdos824.weak_of_supply Erdos824.Final.supply 提供定义 1.2 的假设。",
+    "domains": "a、b 为正整数，Lean 由 Finset.Ico 1 x 排除 0。R 的冻结原稿用实数 x，Lean 用自然数 x。ε 和比较两边所用的幂次为实数。",
+    "nonvacuity": "(14,15) 两项平方自由且约数和均为 24。x=15 时排除此对，x>15 时计入。每个有限阈值以上都有自然数和实数。",
+    "preparer": "site-publication-34598c067ac744f72b5295f5f6c41385a4adb2bd",
+    "reviewer": "site-review--mFpudFD0ucfcn42iL2jjKSY-iTHGmZhAeA6bK2LUgk",
+    "source_sha256": "b49410d36f0e99bb0cfb7319e201bdecf072539180422a741e7db34c4e83a99d",
+    "target_digest": "65808368f7c6eb31cde0d98416396d188ee7198f220826fb806821d83a87217d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Er74b, Section III, printed page 202, equation (5) and the conjecture after equation (6).",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős stated the squarefree counting conjecture and proved lower bounds with fixed powers of the logarithm. Shisheng Li and Zhong Zhuang give a conditional proof that produces squarefree coprime pairs. The fixed Lean prime supply and bridge discharge their hypothesis, yielding the stated lower bound for the squarefree count.",
+    "revision": "34598c067ac744f72b5295f5f6c41385a4adb2bd",
+    "sha256": "b49410d36f0e99bb0cfb7319e201bdecf072539180422a741e7db34c4e83a99d"
+  },
+  "source_digest": "b49410d36f0e99bb0cfb7319e201bdecf072539180422a741e7db34c4e83a99d",
+  "sources": {
+    "README.md": {
+      "sha256": "b49410d36f0e99bb0cfb7319e201bdecf072539180422a741e7db34c4e83a99d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet R : ℕ → ℕ := fun x =>\n  ((Finset.product (Finset.Ico 1 x) (Finset.Ico 1 x)).filter\n    (fun p => p.1 < p.2 ∧ Squarefree p.1 ∧ Squarefree p.2 ∧\n      ArithmeticFunction.sigma 1 p.1 = ArithmeticFunction.sigma 1 p.2)).card\n∀ ε : ℝ, 0 < ε →\n  ∃ x₀ : ℕ, ∀ x : ℕ, x₀ < x → (x : ℝ) ^ ((2 : ℝ) - ε) < (R x : ℝ)\n)\n",
+    "state": "preparing",
+    "target_digest": "65808368f7c6eb31cde0d98416396d188ee7198f220826fb806821d83a87217d"
+  },
+  "target_id": "proposition"
+}

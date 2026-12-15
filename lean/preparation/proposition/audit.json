@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Finset.Ico 1 x 排除 0 和 x。a<b 排除对角线和反序重复。",
+      "clause": "squarefree-pair-count",
+      "conclusion": "Lean 的自然数值 R 恰好给出自然数截断时的计数。",
+      "definitions": "R 等于筛选后的有限集基数。a<b 为每个无序不同对选定唯一顺序。",
+      "dependencies": "Mathlib 的 Finset.Ico、Finset.product、Finset.filter 和 Finset.card。",
+      "hypotheses": "式 (5) 要求两个整数分别平方自由且约数和相等。冻结谓词逐项保留。",
+      "nonvacuity": "(14,15) 在自然数 x≥16 时计入。",
+      "quantifiers": "对每个允许的 x，有限集遍历所有 1≤a,b<x 的整数对。",
+      "scope_and_credit": "计数来自 Erdős 1974 年式 (5)。平方自由对可有公共素因子，例如 (154,165) 的约数和都为 288，共因子为 11。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "1 的约数和为 1，也满足平方自由条件。含平方因子的整数被各自的筛选项排除。",
+      "clause": "divisor-sum-and-squarefreeness",
+      "conclusion": "谓词要求相同的约数总和，并保证两个计数对象都是平方自由整数。",
+      "definitions": "sigma 1 把每个正约数 d 的一次幂相加。正自然数平方自由等价于没有素数的平方整除它。",
+      "dependencies": "Mathlib 的 Squarefree 与 ArithmeticFunction.sigma。",
+      "hypotheses": "正整数范围由有限区间保证。两侧分别使用 Squarefree。",
+      "nonvacuity": "14 与 15 均为不同素数的乘积，约数和分别为 3×8 和 4×6。",
+      "quantifiers": "约数和与平方自由定义适用于候选对的每个正整数。",
+      "scope_and_credit": "约数和与平方自由谓词对应 Er74b 的原计数条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "b<x 等价于 b<⌈x⌉。用 δ=min(ε,1) 并在 x≥1 时比较正指数和底数，得实数版下界。反向把 x 限制为自然数。",
+      "clause": "eventual-strict-lower-bound",
+      "conclusion": "x^(2−ε)<R(x) 保持式 (6) 后猜想的严格不等号。",
+      "definitions": "Lean 用实数幂及实数序关系比较 x^(2−ε) 与 R x 的实数转换。",
+      "dependencies": "自然数与实数截断等价用到上取整及实数幂单调性。已引书面答案另用定理 1.3 与固定 Lean 的供给和桥接。",
+      "hypotheses": "ε 是任意正实数。自然数阈值与至少为 1 的实数阈值通过上取整和放大阈值互相转换。",
+      "nonvacuity": "有限阈值以上总有输入。ε 可任意接近 0，固定的对数幂下界在 ε∈(0,1) 时仍弱于所需幂次。",
+      "quantifiers": "先任取 ε>0，再取依赖 ε 的阈值，最后覆盖所有严格超过阈值的 x。",
+      "scope_and_credit": "渐近猜想由 Erdős 提出。Li–Zhuang 的书面平方自由附加结论给出主要推导，Yao Xu 的固定 Lean 开发提供解除书面假设的证明。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "107ec843fc52236411572b9fa6e98856f1c5417f73f1f2f607be36407e73c1c9",
+  "repository": "lean4human/L4H-20261215-050021-2E9B-ErdosSquarefreeEqualDivisorSumsNearlyQuadratic",
+  "reviewer_operation": "site-review--mFpudFD0ucfcn42iL2jjKSY-iTHGmZhAeA6bK2LUgk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Er74b 第 202 页式 (5) 给出 R 的计数条件，式 (6) 后给出全部渐近量词和严格幂次下界。题面三条证据覆盖计数、局部定义和结论。整数截断与实数截断借上取整等价。第 6 版保留埃尔德什的原猜想归属，补入 Li–Zhuang 固定稿定义 1.2、定理 1.3 和第 3 节及固定 Lean 供给与桥接。供给定理和桥接满足书面假设，书面论证给出超过 x^(2−ε) 个平方自由、互素、约数和相等的无序不同对。每对按小到大排列后都被 R 计入。论文第 4–5 节与固定 Lean 主定理明示形式化范围为互素计数 h。",
+  "source_digest": "b49410d36f0e99bb0cfb7319e201bdecf072539180422a741e7db34c4e83a99d",
+  "target_id": "proposition"
+}
