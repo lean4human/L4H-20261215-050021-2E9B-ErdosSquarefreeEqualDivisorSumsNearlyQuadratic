@@ -15,14 +15,14 @@
       "state": "preparing",
       "target_digest": "65808368f7c6eb31cde0d98416396d188ee7198f220826fb806821d83a87217d",
       "source": {
-        "revision": "ca6564f5f577008c23e19be3da7c6258144d719c",
+        "revision": "34598c067ac744f72b5295f5f6c41385a4adb2bd",
         "path": "README.md",
-        "sha256": "a9eed623669b59f6da131e2b04d3acf6e56bc3c195cdf5518959771c582cf9fc",
+        "sha256": "b49410d36f0e99bb0cfb7319e201bdecf072539180422a741e7db34c4e83a99d",
         "authors": [
           "Paul Erdős"
         ],
         "locator": "Er74b, Section III, printed page 202, equation (5) and the conjecture after equation (6).",
-        "prior_credit": "Erdős posed the nearly quadratic bound in the original paper and outlined a lower bound with every fixed logarithmic power. The fixed Formal Conjectures entry records the squarefree variant as open."
+        "prior_credit": "Paul Erdős stated the squarefree counting conjecture and proved lower bounds with fixed powers of the logarithm. Shisheng Li and Zhong Zhuang give a conditional proof that produces squarefree coprime pairs. The fixed Lean prime supply and bridge discharge their hypothesis, yielding the stated lower bound for the squarefree count."
       },
       "reading": {
         "en": {
