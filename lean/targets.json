@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-050021-2E9B-ErdosSquarefreeEqualDivisorSumsNearlyQuadratic",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "65808368f7c6eb31cde0d98416396d188ee7198f220826fb806821d83a87217d",
+      "source": {
+        "revision": "44fc33bacf2801420473c0849d7a744d4c518171",
+        "path": "README.md",
+        "sha256": "0d0756a1c5ec89f1e11689997dee04be57e5cc1ec59ca37a3f459b8e6229bbe2",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Er74b, Section III, printed page 202, equation (5) and the conjecture after equation (6).",
+        "prior_credit": "Erdős posed the nearly quadratic bound in the original paper and outlined a lower bound with every fixed logarithmic power. The fixed Formal Conjectures entry records the squarefree variant as open."
+      },
+      "reading": {
+        "en": {
+          "statement": "For real $x\\ge 1$, let $R(x)$ count pairs of positive integers $(a,b)$ with $1\\le a<b<x$ and $\\sigma(a)=\\sigma(b)$, where both $a$ and $b$ are squarefree.\n\nIs it true that for every real $\\varepsilon>0$ there is a real $x_0\\ge 1$ such that $R(x)>x^{2-\\varepsilon}$ for every real $x>x_0$?",
+          "title": "Erdős’s nearly quadratic lower bound for squarefree pairs with equal divisor sums",
+          "value": "This target records the effect of restricting both entries in an equal-divisor-sum pair to squarefree integers."
+        },
+        "zh": {
+          "statement": "对实数 $x\\ge 1$，令 $R(x)$ 表示满足 $1\\le a<b<x$ 和 $\\sigma(a)=\\sigma(b)$ 的正整数对 $(a,b)$ 的个数，其中 $a$ 与 $b$ 都是平方自由数。\n\n是否对每个实数 $\\varepsilon>0$，都存在实数 $x_0\\ge 1$，使得每个实数 $x>x_0$ 都满足 $R(x)>x^{2-\\varepsilon}$？",
+          "title": "埃尔德什关于平方自由等约数和对的近二次下界猜想",
+          "value": "这个目标刻画两个整数均为平方自由数时，约数和相同的整数对计数所需达到的增长率。"
+        }
+      }
+    }
+  }
 }
